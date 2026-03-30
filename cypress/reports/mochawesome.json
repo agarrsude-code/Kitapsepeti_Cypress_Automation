@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-03-30T18:10:30.552Z",
+    "end": "2026-03-30T18:11:03.026Z",
+    "duration": 32474,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "e9c053b2-422c-4166-80c5-dc43947ba6fb",
+      "title": "",
+      "fullFile": "cypress\\e2e\\final_test.cy.js",
+      "file": "cypress\\e2e\\final_test.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "5ad77168-603b-4210-b297-4e41f0f98c3d",
+          "title": "US06 - Misafir Olarak Satın Alma (POM Yapısı)",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Misafir bilgilerini doldurmalı ve süreci ilerletmeli",
+              "fullTitle": "US06 - Misafir Olarak Satın Alma (POM Yapısı) Misafir bilgilerini doldurmalı ve süreci ilerletmeli",
+              "timedOut": null,
+              "duration": 32379,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "// 1. Akışı Başlat\ncy.visit('https://www.kitapsepeti.com', {\n  timeout: 60000\n});\ncy.get('#live-search').type('Nutuk{enter}', {\n  force: true\n});\ncy.contains('Nutuk', {\n  matchCase: false\n}).first().click({\n  force: true\n});\ncy.contains('Sepete Ekle', {\n  matchCase: false\n}).click({\n  force: true\n});\ncy.wait(3000);\ncy.contains('Sepete Git', {\n  matchCase: false\n}).click({\n  force: true\n});\ncy.contains('Satın Al', {\n  matchCase: false\n}).click({\n  force: true\n});\n// 2. Misafir Girişini Seç\ncy.wait(4000);\ncy.get('body').then($body => {\n  if ($body.find('a:contains(\"Üye Olmadan\"), .btn-guest').length > 0) {\n    cy.contains('Üye Olmadan').click({\n      force: true\n    });\n  }\n});\n// 3. POM Metodlarını Kullan (İşte profesyonel kısım!)\n_CheckoutPage.default.fillAddressForm('Sude Ağar Türk', 'test@mail.com', '5555555555', 'Cumhuriyet Mah. No:1');\n_CheckoutPage.default.selectLocation();\n_CheckoutPage.default.clickContinue();\n// 4. Doğrulama\ncy.wait(5000);\ncy.log('POM Yapısı ile US06 başarıyla tamamlandı.');",
+              "err": {},
+              "uuid": "63ceff63-f59a-46d8-adb2-c07f33d3e564",
+              "parentUUID": "5ad77168-603b-4210-b297-4e41f0f98c3d",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "63ceff63-f59a-46d8-adb2-c07f33d3e564"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 32379,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": true,
+        "json": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}
